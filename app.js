@@ -6,7 +6,7 @@ const PORT = 3000;
 let blogList = [
     {
     title: "My First Blog",
-    content: "This is my first blog post."
+    content: "This is my first blog."
     }
 ];
 
@@ -24,7 +24,7 @@ app.get("/create", (req, res) => {
 });
 
 app.post("/create", (req, res) => {
-    postList.push({
+    blogList.push({
         title: req.body.title,
         content: req.body.content
     });
@@ -34,15 +34,15 @@ app.post("/create", (req, res) => {
 
 app.get("/edit/:index", (req, res) => {
     const index = req.params.index;
-    const post = postList[index];
+    const blogs = blogList[index];
 
-    res.render("edit", { post: post, index: index });
+    res.render("edit", { blog: blogs, index: index });
 });
 
 app.post("/edit/:index", (req, res) => {
     const index = req.params.index;
 
-    postList[index] = {
+    blogList[index] = {
         title: req.body.title,
         content: req.body.content
     };
@@ -54,7 +54,7 @@ app.post("/delete/:index", (req, res) => {
 
     const index = req.params.index;
 
-    postList.splice(index, 1);
+    blogList.splice(index, 1);
 
     res.redirect("/");
 });
