@@ -3,7 +3,7 @@ const app = express();
 
 const PORT = 3000;
 
-let postList = [
+let blogList = [
     {
     title: "My First Blog",
     content: "This is my first blog post."
@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"));
 
 app.get("/", (req, res) => {
-    res.render("index", { posts: postList });
+    res.render("index", { blogs: blogList });
 });
 
 app.get("/create", (req, res) => {
