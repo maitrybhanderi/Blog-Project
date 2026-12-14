@@ -34,9 +34,9 @@ app.post("/create", (req, res) => {
 
 app.get("/edit/:index", (req, res) => {
     const index = req.params.index;
-    const blogs = blogList[index];
+    const blogData = blogList[index];
 
-    res.render("edit", { blog: blogs, index: index });
+    res.render("edit", { blog: blogData, index: index });
 });
 
 app.post("/edit/:index", (req, res) => {
